@@ -30,6 +30,9 @@ graalvmNative {
         // classes and ApplicationKt is only reachable inside the bootJar (BOOT-INF/classes),
         // where native-image can't see it. Add the plain main output back to the classpath.
         classpath(sourceSets["main"].output)
+        // classgraph (via querydsl-apt) registers a FileSystemProvider service; GraalVM 25
+        // loads installed providers at build time, so the provider must be build-time initialized.
+        buildArgs.add("--initialize-at-build-time=io.github.classgraph.vfs.VfsFileSystemProvider")
     }
 }
 

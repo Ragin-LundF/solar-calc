@@ -1,0 +1,13 @@
+{
+  "reflection": [
+    {
+      "type": "org.apache.tomcat.jdbc.pool.PoolProperties",
+      "allDeclaredFields": true
+    }
+  ],
+  "resources": [
+    {
+      "bundle": "org.apache.tomcat.jdbc.pool.util.LocalStrings"
+    }
+  ]
+}
