@@ -82,6 +82,7 @@
     </div>
   </div>
 
+  <app-yearly-savings [months]="allMonths()" class="block mt-4" />
   <app-year-compare [months]="allMonths()" class="block mt-4" />
 } @else {
   <!-- ===== Story layout ===== -->
@@ -116,6 +117,7 @@
     }
   </div>
 
+  <app-yearly-savings [months]="allMonths()" class="block mt-4" />
   <app-year-compare [months]="allMonths()" class="block mt-4" />
 
   <div class="bg-solar-panel border border-solar-border rounded-[14px] p-5 mt-4">

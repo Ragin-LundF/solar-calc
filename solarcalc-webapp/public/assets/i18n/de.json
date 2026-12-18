@@ -318,6 +318,16 @@
         "noPrevious": "Für {{month}} sind keine Daten erfasst.",
         "selfConsumptionQuote": "Eigenverbrauchsquote",
         "heatPump": "Wärmepumpe"
+      },
+      "yearly": {
+        "title": "Ersparnis pro Jahr",
+        "subtitle": "Durchschnitt = mittlerer Monat × 12, damit angefangene Jahre den Wert nicht verzerren.",
+        "year": "Jahr",
+        "months": "Monate",
+        "solar": "Solar-Ersparnis",
+        "dynamic": "Dynamischer Tarif vs. Festpreis",
+        "total": "Gesamt",
+        "average": "Ø pro Jahr"
       }
     },
     "link": {

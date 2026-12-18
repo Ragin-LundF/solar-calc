@@ -6,6 +6,7 @@ import {FilterService} from '@/core/state/filter.service';
 import {MonthlySummary, OverviewLayout} from '@/core/api/models';
 import {KpiCardComponent} from '@/shared/components/kpi-card/kpi-card.component';
 import {YearCompareComponent} from './year-compare/year-compare.component';
+import {YearlySavingsComponent} from './yearly-savings/yearly-savings.component';
 import {fmtEUR, fmtKWh, fmtPct, monthLongLabel, monthShortLabel} from '@/shared/utils/format';
 
 const C = {
@@ -25,7 +26,7 @@ interface Kpi {
 @Component({
   selector: 'app-overview',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslatePipe, KpiCardComponent, YearCompareComponent],
+  imports: [TranslatePipe, KpiCardComponent, YearCompareComponent, YearlySavingsComponent],
   templateUrl: './overview.component.html',
 })
 export class OverviewComponent {

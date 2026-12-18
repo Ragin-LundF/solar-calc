@@ -18,6 +18,6 @@ dependencyCheck {
         assemblyEnabled = false
         nugetconfEnabled = false
         nuspecEnabled = false
-        nodeEnabled = false
+        nodePackage { enabled = false }
     }
 }

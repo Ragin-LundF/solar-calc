@@ -1,0 +1,47 @@
+@if (data(); as d) {
+  <div class="bg-solar-panel border border-solar-border rounded-[14px] p-5">
+    <div class="text-[14px] font-semibold">{{ 'solar.ov.yearly.title' | translate }}</div>
+    <div class="text-[12px] text-solar-muted mt-0.5 mb-4">{{ 'solar.ov.yearly.subtitle' | translate }}</div>
+
+    <div class="text-[12px] text-solar-text2 uppercase tracking-wide mb-2">{{ 'solar.ov.yearly.average' | translate }}</div>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3 mb-4">
+      <div class="rounded-lg border border-solar-border p-3">
+        <div class="text-[12px] text-solar-text2">{{ 'solar.ov.yearly.solar' | translate }}</div>
+        <div class="text-[20px] font-bold text-solar-green" data-avg="solar">{{ fmtEUR(d.average.solar) }}</div>
+      </div>
+      <div class="rounded-lg border border-solar-border p-3">
+        <div class="text-[12px] text-solar-text2">{{ 'solar.ov.yearly.dynamic' | translate }}</div>
+        <div class="text-[20px] font-bold" [class]="tone(d.average.dynamic)" data-avg="dynamic">{{ fmtEUR(d.average.dynamic) }}</div>
+      </div>
+      <div class="rounded-lg border border-solar-border p-3">
+        <div class="text-[12px] text-solar-text2">{{ 'solar.ov.yearly.total' | translate }}</div>
+        <div class="text-[20px] font-bold" data-avg="total">{{ fmtEUR(d.average.total) }}</div>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto no-scrollbar">
+      <table class="w-full text-[13px]">
+        <thead>
+          <tr class="text-[12px] text-solar-text2">
+            <th class="text-left font-normal py-2">{{ 'solar.ov.yearly.year' | translate }}</th>
+            <th class="text-right font-normal py-2 px-3">{{ 'solar.ov.yearly.months' | translate }}</th>
+            <th class="text-right font-normal py-2 px-3">{{ 'solar.ov.yearly.solar' | translate }}</th>
+            <th class="text-right font-normal py-2 px-3">{{ 'solar.ov.yearly.dynamic' | translate }}</th>
+            <th class="text-right font-normal py-2 pl-3">{{ 'solar.ov.yearly.total' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-solar-row border-t border-solar-row">
+          @for (r of d.years; track r.year) {
+            <tr data-row>
+              <td class="py-2.5">{{ r.year }}</td>
+              <td class="py-2.5 px-3 text-right text-solar-text2">{{ r.months }}</td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap">{{ fmtEUR(r.solar) }}</td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap" [class]="tone(r.dynamic)">{{ fmtEUR(r.dynamic) }}</td>
+              <td class="py-2.5 pl-3 text-right whitespace-nowrap">{{ fmtEUR(r.total) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

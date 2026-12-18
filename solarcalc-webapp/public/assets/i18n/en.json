@@ -318,6 +318,16 @@
         "noPrevious": "No data recorded for {{month}}.",
         "selfConsumptionQuote": "Self-consumption rate",
         "heatPump": "Heat pump"
+      },
+      "yearly": {
+        "title": "Savings per year",
+        "subtitle": "Average = mean month × 12, so partly entered years do not skew it.",
+        "year": "Year",
+        "months": "Months",
+        "solar": "Solar savings",
+        "dynamic": "Dynamic tariff vs. fixed price",
+        "total": "Total",
+        "average": "Ø per year"
       }
     },
     "link": {
